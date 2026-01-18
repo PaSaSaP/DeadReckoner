@@ -12,7 +12,7 @@ void LCD_Setup(void) {
 	lcd_begin();
 
 	lcd_backlight();
-	lcd_print_s("GPS Speed 0.1");
+	lcd_print_s("Dead Reckoner v1");
 	// delay(1000);
 }
 
