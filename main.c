@@ -6,6 +6,7 @@
 #include "lcd.h"
 
 void main_setup(void) {
+  // Serial buffer size should be increased in HardwareSerial.h/c to 128
   // Serial_begin(57600);
   Wire_setClock(400000);
   Wire_setTimeout2(500, true);
