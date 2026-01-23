@@ -124,7 +124,8 @@ void GPS_Loop(unsigned long currentTime) {
                 break;
             case NMEA_processType:
                 if (c == ',') {
-                    if (memcmp(buf, "GPRMC", 5) == 0) {
+                    buf[1] = 'x'; // M8N sends GNRMC instead of GPRMC
+                    if (memcmp(buf, "GxRMC", 5) == 0) {
                         nmeaParseState = NMEA_processTime;
                     } else {
                         nmeaParseState = NMEA_skipRest;
@@ -167,24 +168,11 @@ void GPS_Loop(unsigned long currentTime) {
                 }
                 break;
             case NMEA_skipLatitude:
-                if (c == ',') {
-                    nmeaParseState = NMEA_skipNortingIndicator;
-                }
-                break;
             case NMEA_skipNortingIndicator:
-                if (c == ',') {
-                    nmeaParseState = NMEA_skipLongitude;
-                }
-                break;
             case NMEA_skipLongitude:
-                if (c == ',') {
-                    nmeaParseState = NMEA_skipEastingIndicator;
-                }
-                break;
             case NMEA_skipEastingIndicator:
                 if (c == ',') {
-                    nmeaParseState = NMEA_processSpeed;
-                    buf_idx = 0;
+                    nmeaParseState++;
                 }
                 break;
             case NMEA_processSpeed:
