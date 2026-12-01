@@ -7,12 +7,13 @@
 
 LiquidCrystal_I2C(lcd, LCD_ADDR, 16, 2);
 
+// static char const* AppName = "Dead Reckoner v1";
 void LCD_Setup(void) {
 	// initialize the LCD
 	lcd_begin();
 
 	lcd_backlight();
-	lcd_print_s("Dead Reckoner v1");
+	// lcd_print_s(AppName);
 	// delay(1000);
 }
 
@@ -30,13 +31,15 @@ const char* course_to_text(uint16_t deg) {
 
 void LCD_Loop(unsigned long currentTime, struct GPS_Data* gpsData) {
 	lcd_clear();
-	lcd_setCursor(gpsData->speed_kmph < 10 ? 1 : 0, 0);
+	lcd_setCursor(gpsData->speed_kmph_major < 10 ? 1 : 0, 0);
 	if (currentTime - gpsData->lastTimeUpdate > 5000 || gpsData->status_indicator != 'A') {
 		for (int i = 0; i < 5; i++) {
 			lcd_print_c('=');
 		}
 	} else {
-		lcd_print_i(gpsData->speed_kmph);
+		lcd_print_i(gpsData->speed_kmph_major);
+		lcd_print_c('.');
+		lcd_print_i(gpsData->speed_kmph_minor);
 		lcd_print_s(" km/h");
 		lcd_setCursor(10, 0);
 		lcd_print_s(course_to_text(gpsData->course));

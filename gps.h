@@ -10,7 +10,8 @@ struct GPS_Data {
     uint8_t day;
     uint8_t month;
     uint8_t year; // (since 2000)
-    uint8_t speed_kmph;
+    uint8_t speed_kmph_major;
+    uint8_t speed_kmph_minor;
     char status_indicator;
 };
 

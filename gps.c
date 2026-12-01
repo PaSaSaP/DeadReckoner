@@ -181,7 +181,10 @@ void GPS_Loop(unsigned long currentTime) {
                     // gps_data.speed_kmph = (uint8_t)(atol(buf) * 1852UL / 1000000UL);
                     buf[buf_idx] = '\0';
                     // debugVal = atol(buf);
-                    gps_data.speed_kmph = (atol(buf) / 539L);
+                    // gps_data.speed_kmph_major = (atol(buf) / 539L);
+                    gps_data.course = (atol(buf) / 54L); // as temp value
+                    gps_data.speed_kmph_major = gps_data.course / 10;
+                    gps_data.speed_kmph_minor = gps_data.course % 10;
                     gps_data.lastTimeUpdate = currentTime;
                     nmeaParseState = NMEA_processCourse;
                     buf_idx = 0;
